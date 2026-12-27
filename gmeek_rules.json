@@ -1,0 +1,114 @@
+[
+  {
+    "id": "R01",
+    "enabled": true,
+    "level": "error",
+    "title": "公式内裸 < > &（Misplaced & 的根因）",
+    "fix": "用 \\lt / \\gt（或 \\le / \\ge）、\\& 代替；浏览器先转义 HTML，& 进到 TeX 里就成了非法对齐符"
+  },
+  {
+    "id": "R02",
+    "enabled": true,
+    "level": "error",
+    "title": "行内/表格单元格误用 $$ 块级定界符",
+    "fix": "改成 $...$；只有独立成段的公式才用 $$"
+  },
+  {
+    "id": "R03",
+    "enabled": true,
+    "level": "warn",
+    "title": "块级公式前后缺空行",
+    "fix": "$$...$$ 单独占一段，前后各留一个空行"
+  },
+  {
+    "id": "R04",
+    "enabled": true,
+    "level": "error",
+    "title": "表格区块列数不一致",
+    "fix": "补齐每行的 | 数量与行尾竖线，拆开被合并成一行的多个步骤"
+  },
+  {
+    "id": "R05",
+    "enabled": true,
+    "level": "warn",
+    "title": "表格行带前导空格",
+    "fix": "删掉行首空格，否则该行被当成普通文本、表格中断"
+  },
+  {
+    "id": "R06",
+    "enabled": true,
+    "level": "error",
+    "title": "公式内含 cases 环境 / & / \\\\",
+    "fix": "拆成多个行内公式 + <br>，避开 Markdown 对反斜杠与 & 的处理"
+  },
+  {
+    "id": "R07",
+    "enabled": true,
+    "level": "warn",
+    "title": "加粗标记 ** 里嵌公式",
+    "fix": "整句一次加粗，公式不要放在 ** 内部"
+  },
+  {
+    "id": "R08",
+    "enabled": true,
+    "level": "error",
+    "title": "$ 定界符不成对",
+    "fix": "检查该行 $ 数量是否为偶数"
+  },
+  {
+    "id": "R09",
+    "enabled": true,
+    "level": "warn",
+    "title": "** 加粗标记不成对",
+    "fix": "检查该行 ** 数量是否为偶数"
+  },
+  {
+    "id": "R10",
+    "enabled": true,
+    "level": "warn",
+    "title": "HTML 标签未闭合",
+    "fix": "补齐 </details> 等闭标签"
+  },
+  {
+    "id": "R11",
+    "enabled": true,
+    "level": "warn",
+    "title": "公式存在但 Gmeek 不注入 MathJax",
+    "fix": "Gmeek 只在 GFM 输出含 <math-renderer> 时注入 MathJax，且仅开 $...$ 行内；可勾选“强制注入 MathJax”观察差异"
+  },
+  {
+    "id": "R12",
+    "enabled": true,
+    "level": "info",
+    "title": "Gmeek-html 原生 HTML 块",
+    "fix": "该代码块会被反转义为原生 HTML，确认标签闭合且内容可信"
+  },
+  {
+    "id": "R13",
+    "enabled": true,
+    "level": "error",
+    "title": "单篇自定义参数 ##{...} 不是合法 JSON",
+    "fix": "最后一行写成 ##{\"style\":\"...\",\"script\":\"...\"}，Gmeek 解析失败时会静默忽略"
+  },
+  {
+    "id": "R14",
+    "enabled": true,
+    "level": "warn",
+    "title": "正文出现裸 >",
+    "fix": "公式里用 \\gt，正文里尽量用中文表述或 HTML 实体 &gt;"
+  },
+  {
+    "id": "R15",
+    "enabled": true,
+    "level": "warn",
+    "title": "公式内混入零宽空格/全角字符",
+    "fix": "删掉 \\u200b 与全角标点，避免公式解析失败"
+  },
+  {
+    "id": "R16",
+    "enabled": true,
+    "level": "warn",
+    "title": "块级公式行混有 HTML 标签",
+    "fix": "公式与 <br> 等 HTML 分开写"
+  }
+]
